@@ -68,7 +68,6 @@ static int	testAssignmentOperator()
 	Bureaucrat	destination("Destination", 10);
 
 	destination = source;
-	destination = destination;
 	if (destination.getName() != "Destination"
 		|| destination.getGrade() != source.getGrade())
 		return (-1);
