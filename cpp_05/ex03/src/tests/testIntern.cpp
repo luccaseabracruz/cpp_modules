@@ -71,7 +71,9 @@ static int	testMakeForm()
 {
 	Intern		intern;
 	AForm		*form;
+	AForm		*unexpectedForm = NULL;
 	Bureaucrat	president("President", 1);
+	bool		unknownRejected = false;
 	std::string	validNames[3] = {
 		"presidential pardon",
 		"shrubbery creation",
@@ -80,15 +82,22 @@ static int	testMakeForm()
 
 	try
 	{
-		intern.makeForm("Unknown", "target?");
+		unexpectedForm = intern.makeForm("Unknown", "target?");
 	}
 	catch(Intern::UnknownFormException& e)
 	{
 		std::cerr << "Expected exception: " << e.what() << '\n';
+		unknownRejected = true;
 	}
 	catch(std::exception& e)
 	{
 		std::cerr << "Unknown exception: " << e.what() << '\n';
+		return (-1);
+	}
+	if (!unknownRejected)
+	{
+		delete unexpectedForm;
+		std::cerr << "Unknown form name was unexpectedly accepted.\n";
 		return (-1);
 	}
 	try
