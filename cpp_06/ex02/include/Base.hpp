@@ -6,7 +6,7 @@
 /*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 12:02:25 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/14 12:17:09 by lucca            ###   ########.fr       */
+/*   Updated: 2026/11/02 15:13:04 by lucca            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ class B: public Base {};
 
 class C: public Base {};
 
-Base* generate(void);
-void identify(Base* p);
-void identify(Base& p);
+Base*	generate(void);
+void	identify(Base* p);
+void	identify(Base& p);
 
 #endif
