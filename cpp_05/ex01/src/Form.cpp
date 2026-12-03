@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Form.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/28 18:07:29 by lucca             #+#    #+#             */
-/*   Updated: 2026/09/29 13:39:09 by lucca            ###   ########.fr       */
+/*   Updated: 2026/10/29 16:04:04 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 Form::Form()
 	: _name("Default"), _isSigned(false), _reqSignGrade(150), _reqExecGrade(150)
 {
-	
 }
 
 Form::Form(const std::string& name, int reqSignGrade, int reqExecGrade)
