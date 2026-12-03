@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Intern.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 17:15:26 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/01 18:27:54 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/03 18:12:57 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,14 @@ class	Intern
 		AForm	*makeForm(const std::string& name, const std::string& target) const;
 
 	private:
-		static AForm	*createShrubberyCreation(const std::string& target);
-		static AForm	*createPresidentialPardon(const std::string& target);
-		static AForm	*createRobotomyRequest(const std::string& target);
+		AForm	*createShrubberyCreation(const std::string& target) const;
+		AForm	*createPresidentialPardon(const std::string& target) const;
+		AForm	*createRobotomyRequest(const std::string& target) const;
 
 		struct Recipe
 		{
 			const std::string	name;
-			AForm				*(*createFunction)(const std::string& target);
+			AForm				*(Intern::*createFunction)(const std::string& target) const;
 		};
 		static const Recipe	_table[3];
 };

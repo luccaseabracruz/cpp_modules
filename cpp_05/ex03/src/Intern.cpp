@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Intern.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 17:18:52 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/06 12:56:32 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/03 19:07:11 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,23 +45,23 @@ AForm	*Intern::makeForm(const std::string& name, const std::string& target) cons
 		if (_table[i].name == name)
 		{
 			std::cout << "Intern creates " << name << ".\n";
-			return (_table[i].createFunction(target));
+			return ((this->*_table[i].createFunction)(target));
 		}
 	}
 	throw UnknownFormException();
 }
 
-AForm	*Intern::createShrubberyCreation(const std::string& target)
+AForm	*Intern::createShrubberyCreation(const std::string& target) const
 {
 	return (new ShrubberyCreationForm(target));
 }
 
-AForm	*Intern::createPresidentialPardon(const std::string& target)
+AForm	*Intern::createPresidentialPardon(const std::string& target) const
 {
 	return (new PresidentialPardonForm(target));
 }
 
-AForm	*Intern::createRobotomyRequest(const std::string& target)
+AForm	*Intern::createRobotomyRequest(const std::string& target) const
 {
 	return (new RobotomyRequestForm(target));
 }
