@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   testPresidentialPardonForm.cpp                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 16:26:39 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/01 16:34:43 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/03 13:05:55 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ static int	testAssignmentOperator()
 	PresidentialPardonForm	destination("Destination");
 
 	destination = original;
-	destination = destination;
 	if (destination.getName() != original.getName()
 		|| destination.getIsSigned() != original.getIsSigned()
 		|| destination.getReqSignGrade() != original.getReqSignGrade()

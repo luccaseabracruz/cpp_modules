@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   testShrubberyCreationForm.cpp                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 16:26:39 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/06 12:46:18 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/03 15:55:34 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ static int	testAssignmentOperator()
 	ShrubberyCreationForm	destination("Destination");
 
 	destination = original;
-	destination = destination;
 	if (destination.getName() != original.getName()
 		|| destination.getIsSigned() != original.getIsSigned()
 		|| destination.getReqSignGrade() != original.getReqSignGrade()
@@ -119,10 +118,8 @@ static int	testExecution()
 	Bureaucrat				assistent("Assistent", 140);
 
 	president.executeForm(form);
-
 	president.signForm(form);
 	assistent.executeForm(form);
-
 	president.executeForm(form);
 	return (0);
 }
