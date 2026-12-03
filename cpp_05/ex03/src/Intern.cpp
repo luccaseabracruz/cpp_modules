@@ -6,7 +6,7 @@
 /*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 17:18:52 by lucca             #+#    #+#             */
-/*   Updated: 2026/12/03 19:07:11 by lseabra-         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:26:57 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,10 @@ AForm	*Intern::makeForm(const std::string& name, const std::string& target) cons
 			return ((this->*_table[i].createFunction)(target));
 		}
 	}
-	throw UnknownFormException();
+
+	UnknownFormException	e;
+	std::cerr << "Error: " << e.what() << '\n';
+	throw e;
 }
 
 AForm	*Intern::createShrubberyCreation(const std::string& target) const

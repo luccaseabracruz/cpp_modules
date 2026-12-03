@@ -86,7 +86,6 @@ static int	testMakeForm()
 	}
 	catch(Intern::UnknownFormException& e)
 	{
-		std::cerr << "Expected exception: " << e.what() << '\n';
 		unknownRejected = true;
 	}
 	catch(std::exception& e)
