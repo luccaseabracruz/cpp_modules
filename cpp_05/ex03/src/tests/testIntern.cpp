@@ -51,7 +51,6 @@ static int	testCopyConstructor()
 static int	testAssignmentOperator()
 {
 	printHeader("Test Assignment Operator", 1);
-	
 	try
 	{
 		Intern	original;
@@ -80,6 +79,7 @@ static int	testMakeForm()
 		"robotomy request"
 	};
 
+	printHeader("Test Intern::makeForm()", 1);
 	try
 	{
 		unexpectedForm = intern.makeForm("Unknown", "target?");
