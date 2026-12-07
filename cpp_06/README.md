@@ -268,3 +268,14 @@ pointer when finished.
 - [cplusplus.com - `srand`](https://cplusplus.com/reference/cstdlib/srand/)
 - [cplusplus.com - `rand`](https://cplusplus.com/reference/cstdlib/rand/)
 - [cplusplus.com - `ctime`](https://cplusplus.com/reference/ctime/ctime/)
+
+## AI Usage
+
+AI was used to:
+- discuss the trade-off between per-file headers and a single class header
+  when splitting ex00's helper functions;
+- move ex00's parsing and printing helpers out of `ScalarConverter.cpp` into
+  `parsers.cpp` and `printers.cpp`, declaring them in `ScalarConverter.hpp`
+  and adding the new files to the Makefile. This was a pure move with no logic
+  changes, verified by comparing the program's output before and after on the
+  same set of literals.

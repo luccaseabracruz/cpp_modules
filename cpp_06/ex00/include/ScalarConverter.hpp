@@ -14,6 +14,7 @@
 # define SCALARCONVERTER_HPP
 
 # include <iostream>
+# include <string>
 
 class	ScalarConverter
 {
@@ -43,5 +44,19 @@ struct	ScalarData
 	ScalarType	type;
 	double		num;
 };
+
+// parsers.cpp
+void	parseScalarType(ScalarData& dt);
+void	parseChar(ScalarData& dt);
+void	parseInt(ScalarData& dt);
+void	parseFloat(ScalarData& dt);
+void	parseDouble(ScalarData& dt);
+void	parsePseudoLiteral(ScalarData& dt);
+
+// printers.cpp
+void	printChar(const double& num);
+void	printInt(const double& num);
+void	printFloat(const double& num);
+void	printDouble(const double& num);
 
 #endif

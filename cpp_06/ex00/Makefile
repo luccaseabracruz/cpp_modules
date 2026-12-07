@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lucca <lucca@student.42.fr>                +#+  +:+       +#+         #
+#    By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/06 19:19:56 by lucca             #+#    #+#              #
-#    Updated: 2026/10/12 15:37:05 by lucca            ###   ########.fr        #
+#    Updated: 2026/12/07 13:38:03 by lseabra-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,6 +26,8 @@ INC_PATH	= include
 SRC		=  $(addprefix $(SRC_PATH)/, \
 	main.cpp \
 	ScalarConverter.cpp \
+	parsers.cpp \
+	printers.cpp \
 )
 OBJ		= $(addprefix $(BUILD_PATH)/, $(notdir $(SRC:.cpp=.o)))
 
