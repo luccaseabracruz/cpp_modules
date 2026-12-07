@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 19:24:07 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/02 11:19:42 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/07 11:33:48 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
 #include "tests.hpp"
@@ -19,6 +21,7 @@ int	main(int argc, char *argv[])
 {
 	int	status = 0;
 
+	std::srand(std::time(NULL));
 	if (argc > 1 && std::string(argv[1]) == "-a")
 	{
 		if (runTest(testBureaucrat, "Test Bureaucrat") != 0
