@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   RobotomyRequestForm.cpp                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/29 17:28:24 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/01 15:06:39 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/07 11:13:54 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 
 void	RobotomyRequestForm::action() const
 {
+	srand(time(NULL));
 	std::cout << "Whirrrrrrrrrrrrrrrrrrrr\n";
 	if (rand() % 2)
 		std::cout << "[SUCCESS]: " << _target << " has been robotomized.\n";
