@@ -61,8 +61,10 @@ behavior for pointers and references.
 - Parse integers with `std::strtol` and floating-point values with
   `std::strtod`, checking the end pointer, `errno`, and destination limits.
 - Use `std::numeric_limits` to check the ranges of scalar types.
-- Print character results as a quoted character, `Non displayable`, or
-  `impossible`, then print the integer, float, and double conversions.
+- Print character results as a quoted character, `Non displayable` (an ASCII
+  value that is not printable: 0–31 or 127), or `impossible` (NaN, infinity,
+  or outside the ASCII range 0–127), then print the integer, float, and
+  double conversions.
 - Require exactly one argument and report invalid or out-of-range input.
 
 C++98 does not provide `std::stod`; `std::strtod` is the relevant conversion
