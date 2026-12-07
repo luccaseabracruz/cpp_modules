@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 19:22:28 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/08 16:40:15 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/07 12:32:57 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	main(int argc, char *argv[])
 	try
 	{
 		if (argc <= 1 || argc > 2)
-			throw std::invalid_argument("expected one argument");
+			throw std::invalid_argument("expected exactly one argument");
 		ScalarConverter::convert(argv[1]);
 	}
 	catch (std::invalid_argument& e)
