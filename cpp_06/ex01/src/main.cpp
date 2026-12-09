@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/09 10:01:47 by lucca             #+#    #+#             */
-/*   Updated: 2026/11/02 15:57:58 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/09 13:22:36 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,12 @@ int	main()
 	}
 	std::cout << "Original Data address: " << &data << std::endl;
 	std::cout << "Deserialized Data address: " << dataPtr << std::endl;
-	std::cout << "Pointer round-trip: OK" << std::endl;
+	std::cout << "Pointer round-trip: ";
+	if (&data == dataPtr)
+		std::cout << "OK";
+	else
+		std::cout << "KO";
+	std::cout << std::endl;
+
 	return (0);
 }
