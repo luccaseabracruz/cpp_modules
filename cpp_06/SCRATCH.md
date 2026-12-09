@@ -1,4 +1,4 @@
-# CPP Module 04 notes
+# CPP Module 06 notes
 ## ex00
 ### Learnings
 - can't use std::stod because it's from C++11 and later versions.
@@ -11,6 +11,10 @@
 - [cppreference.com - std::strtof, std::strtod, std::strtold](https://en.cppreference.com/cpp/string/byte/strtof)
 - [cppreference.com - HUGE_VALF, HUGE_VAL, HUGE_VALL](https://en.cppreference.com/cpp/numeric/math/HUGE_VAL)
 - [cplusplus.com - strtol](https://cplusplus.com/reference/cstdlib/strtol/)
+- [cppreference.com - std::numeric_limits](https://cppreference.com/cpp/types/numeric_limits)
+- [cppreference.com - std::floor](https://cppreference.com/cpp/numeric/math/floor)
+- [cppreference.com - std::setprecision](https://en.cppreference.com/cpp/io/manip/setprecision)
+- [Medium - Understanding Floating Point Errors in Computers](https://medium.com/@ajwardayyoob/how-computers-handle-floating-point-numbers-4aaabe4b959a)
 
 ## ex01
 ### Learnings
