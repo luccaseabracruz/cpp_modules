@@ -6,7 +6,7 @@
 /*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:34:50 by lseabra-          #+#    #+#             */
-/*   Updated: 2026/12/07 13:34:54 by lseabra-         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:21:43 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,9 +102,9 @@ void	parseDouble(ScalarData& dt)
 	double	doubleValue = std::strtod(dt.literal, &end);
 
 	if (end && *end && *end != 'f' && *(end + 1) == 0)
-		throw std::invalid_argument("printDouble(): " + std::string(dt.literal));
+		throw std::invalid_argument("parseDouble(): " + std::string(dt.literal));
 	if (errno == ERANGE)
-		throw std::range_error("parseFloat(): impossible to convert literal into double");
+		throw std::range_error("parseDouble(): impossible to convert literal into double");
 	dt.num = doubleValue;
 }
 

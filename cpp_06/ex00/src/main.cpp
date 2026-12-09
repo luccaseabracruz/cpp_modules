@@ -6,7 +6,7 @@
 /*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 19:22:28 by lucca             #+#    #+#             */
-/*   Updated: 2026/12/07 12:32:57 by lseabra-         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:20:29 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	main(int argc, char *argv[])
 		std::cerr << "Error: invalid argument: " << e.what() << '\n';
 		return (-1);
 	}
-	catch (std::out_of_range& e)
+	catch (std::range_error& e)
 	{
 		std::cerr << "Error: out of range" << e.what() << '\n';
 		return (-1);
