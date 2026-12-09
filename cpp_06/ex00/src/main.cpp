@@ -6,7 +6,7 @@
 /*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 19:22:28 by lucca             #+#    #+#             */
-/*   Updated: 2026/12/09 16:20:29 by lseabra-         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:38:25 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	main(int argc, char *argv[])
 	}
 	catch (std::range_error& e)
 	{
-		std::cerr << "Error: out of range" << e.what() << '\n';
+		std::cerr << "Error: out of range: " << e.what() << '\n';
 		return (-1);
 	}
 	catch (std::exception& e)
