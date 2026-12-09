@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   typeFunctions.cpp                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 12:15:50 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/14 13:03:03 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/09 13:16:48 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #include <time.h>
 #include <stdlib.h>
 #include <iostream>
-
 
 Base* generate()
 {
