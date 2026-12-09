@@ -6,7 +6,7 @@
 /*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 00:00:00 by lseabra-          #+#    #+#             */
-/*   Updated: 2026/12/07 00:00:00 by lseabra-         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:43:27 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <cmath>
 
 void	printChar(const double& num)
 {
@@ -44,6 +45,7 @@ void	printInt(const double& num)
 void	printFloat(const double& num)
 {
 	const double	infinity = std::numeric_limits<double>::infinity();
+	float		numFloat = static_cast<float>(num);
 
 	std::cout << "float: ";
 	if (num != infinity && num != -infinity
@@ -51,8 +53,10 @@ void	printFloat(const double& num)
 	{
 		std::cout << "impossible";
 	}
+	else if (numFloat == std::floor(numFloat))
+		std::cout << std::fixed << std::setprecision(1) << numFloat << 'f';
 	else
-		std::cout << std::fixed << std::setprecision(1) << static_cast<float>(num) << 'f';
+		std::cout << numFloat << 'f';
 	std::cout << std::endl;
 }
 
@@ -64,7 +68,9 @@ void	printDouble(const double& num)
 	if (num != infinity && num != -infinity
 		&& (num < -std::numeric_limits<double>::max() || num > std::numeric_limits<double>::max()))
 		std::cout << "impossible";
+	else if (num == std::floor(num))
+		std::cout << std::fixed << std::setprecision(1) << num;
 	else
-		std::cout << std::fixed << std::setprecision(1) << static_cast<double>(num);
+		std::cout << num;
 	std::cout << std::endl;
 }
