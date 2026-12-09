@@ -6,7 +6,7 @@
 #    By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/09 09:46:29 by lucca             #+#    #+#              #
-#    Updated: 2026/12/09 13:01:47 by lseabra-         ###   ########.fr        #
+#    Updated: 2026/12/09 14:30:19 by lseabra-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,6 +24,7 @@ INC_PATH	= include
 
 # SOURCES
 SRC		=  $(addprefix $(SRC_PATH)/, \
+	Base.cpp \
 	main.cpp \
 	typeFunctions.cpp \
 )
