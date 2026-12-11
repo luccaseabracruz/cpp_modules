@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   printers.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 00:00:00 by lseabra-          #+#    #+#             */
-/*   Updated: 2026/12/09 15:43:27 by lseabra-         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:55:32 by lucca            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,10 @@ void	printInt(const double& num)
 
 void	printFloat(const double& num)
 {
-	const double	infinity = std::numeric_limits<double>::infinity();
-	float		numFloat = static_cast<float>(num);
+	const double			infinity = std::numeric_limits<double>::infinity();
+	float					numFloat = static_cast<float>(num);
+	std::ios_base::fmtflags	oldFlags = std::cout.flags();
+	std::streamsize			oldPrec = std::cout.precision();
 
 	std::cout << "float: ";
 	if (num != infinity && num != -infinity
@@ -54,23 +56,43 @@ void	printFloat(const double& num)
 		std::cout << "impossible";
 	}
 	else if (numFloat == std::floor(numFloat))
+	{
 		std::cout << std::fixed << std::setprecision(1) << numFloat << 'f';
+	}
 	else
-		std::cout << numFloat << 'f';
+	{
+		std::cout.unsetf(std::ios_base::floatfield);
+		std::cout << std::setprecision(std::numeric_limits<float>::digits10)
+			<< numFloat << 'f';
+	}
 	std::cout << std::endl;
+	std::cout.flags(oldFlags);
+	std::cout.precision(oldPrec);
 }
 
 void	printDouble(const double& num)
 {
 	const double	infinity = std::numeric_limits<double>::infinity();
+	std::ios_base::fmtflags	oldFlags = std::cout.flags();
+	std::streamsize			oldPrec = std::cout.precision();
 
 	std::cout << "double: ";
 	if (num != infinity && num != -infinity
 		&& (num < -std::numeric_limits<double>::max() || num > std::numeric_limits<double>::max()))
+	{
 		std::cout << "impossible";
+	}
 	else if (num == std::floor(num))
+	{
 		std::cout << std::fixed << std::setprecision(1) << num;
+	}
 	else
-		std::cout << num;
+	{
+		std::cout.unsetf(std::ios_base::floatfield);
+		std::cout << std::setprecision(std::numeric_limits<double>::digits10)
+			<< num;
+	}
 	std::cout << std::endl;
+	std::cout.flags(oldFlags);
+	std::cout.precision(oldPrec);
 }
