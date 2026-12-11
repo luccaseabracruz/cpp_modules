@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   typeFunctions.cpp                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 12:15:50 by lucca             #+#    #+#             */
-/*   Updated: 2026/12/09 13:16:48 by lseabra-         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:19:10 by lucca            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Base.hpp"
-#include <time.h>
 #include <stdlib.h>
 #include <iostream>
 
@@ -19,7 +18,6 @@ Base* generate()
 {
 	int	diceValue;
 
-	std::srand(time(0));
 	diceValue = std::rand() % 6;
 	std::cout << "Dice value: " << diceValue << std::endl;
 	if (diceValue < 2)

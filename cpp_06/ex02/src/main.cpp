@@ -6,7 +6,7 @@
 /*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 12:18:32 by lucca             #+#    #+#             */
-/*   Updated: 2026/11/02 16:06:34 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/11 17:19:56 by lucca            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <time.h>
+#include <cstdlib>
 
 static bool	identifyPointerAs(Base *object, const std::string& expected)
 {
@@ -49,6 +51,8 @@ int	main()
 	C	c;
 	Base	base;
 	bool	testsPassed = true;
+	
+	std::srand(time(0));
 
 	std::cout << "=== identify(Base*) tests ===" << std::endl;
 	testsPassed = reportTest("identifies A", identifyPointerAs(&a, "A\n")) && testsPassed;
