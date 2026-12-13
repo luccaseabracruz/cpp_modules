@@ -34,9 +34,10 @@ The module is about choosing the right conversion and understanding its limits:
 ## The story arc of the module
 
 The first exercise handles conversions from text to values. Parsing and
-conversion are separate concerns: the program classifies the literal, parses
-it with the appropriate C++98 function, checks for invalid or out-of-range
-input, and then prints the four scalar views.
+conversion are separate concerns: the program classifies the literal, converts
+it to its detected type first with the appropriate C++98 function, rejects
+invalid or out-of-range input, and only then derives and prints the other
+three scalar views.
 
 The next exercise moves from numeric values to object addresses. A
 `reinterpret_cast` can carry a pointer value through an integer type, but it
@@ -66,6 +67,41 @@ behavior for pointers and references.
   or outside the ASCII range 0–127), then print the integer, float, and
   double conversions.
 - Require exactly one argument and report invalid or out-of-range input.
+
+**Detected type first**: the subject asks to detect the literal's type,
+convert the string to that actual type, and only then convert it explicitly
+to the three other types. This implementation follows that order strictly:
+- If the conversion to the detected type fails, the input is not a valid
+  literal of its own type, so the program prints an error on `stderr` and
+  exits with a non-zero status. This happens for an integer literal outside
+  `INT_MIN`..`INT_MAX`, or a float literal outside the float range.
+- Once the detected type holds the value, each of the other three types prints
+  `impossible` when the value does not fit in it.
+
+```text
+$ ./convert 2147483648
+Error: out of range: parseInt(): impossible to convert string into int
+
+$ ./convert 2147483648.0
+char: impossible
+int: impossible
+float: 2147483648.0f
+double: 2147483648.0
+```
+
+The first literal is detected as an `int` that cannot be stored in an `int`.
+The second is a valid `double`, so only its conversion to `int` is impossible.
+
+**Printing format**:
+- Whole values are printed in fixed notation with one decimal place (`42.0f`,
+  `42.0`).
+- Other values are printed with `std::numeric_limits<T>::digits10`
+  significant digits.
+- `std::cout`'s flags and precision are saved before each print and restored
+  afterwards, so the formatting does not leak into the next line.
+- A float literal converted to `double` shows the value the float actually
+  stores: `./convert 4.2f` prints `float: 4.2f` and
+  `double: 4.19999980926514`, because `4.2` has no exact binary representation.
 
 C++98 does not provide `std::stod`; `std::strtod` is the relevant conversion
 function here. Its end-pointer argument identifies where parsing stopped,
@@ -105,11 +141,14 @@ its type through a `Base*` or `Base&`.
 - Use reference `dynamic_cast` checks in `identify(Base&)`; a failed reference
   cast throws `std::bad_cast`.
 - Include a virtual destructor in `Base` so derived objects can be destroyed
-  through a base pointer.
+  through a base pointer. It is declared in `Base.hpp` and defined in
+  `Base.cpp`, keeping implementations out of headers.
 
 The generated object is dynamically allocated. The caller owns the returned
-pointer and should delete it when finished. The example uses `std::rand()` and
-`std::srand()` with the current time to select a type; this is suitable for a
+pointer and should delete it when finished. The example uses `std::rand()` to
+select a type, seeded once in `main()` with `std::srand(time(0))`. Seeding
+inside `generate()` would reset the sequence on every call, so all calls made
+within the same second would return the same type. This is suitable for a
 simple exercise, not for security-sensitive randomness.
 
 Together, the exercises move from checked value conversion to low-level
@@ -241,6 +280,11 @@ represent the lowest finite bound when checking signed ranges.
 Check the parsed value against the destination type's range before casting.
 Otherwise, the conversion may lose information or produce an invalid result.
 
+### Leaving Stream Formatting Changed
+`std::fixed` and `std::setprecision` stay set on `std::cout` after the line
+that uses them. Save the flags and precision before changing them and restore
+them afterwards, or later output will be formatted unexpectedly.
+
 ### Confusing Cast Guarantees
 `static_cast` does not perform the runtime derived-type check provided by
 `dynamic_cast`. `reinterpret_cast` changes how a representation is viewed; it
@@ -256,6 +300,11 @@ reference exception when probing possible types.
 `Base*`, use it while the object is alive, and delete it once through the base
 pointer when finished.
 
+### Reseeding `rand` on Every Call
+`std::srand(time(0))` resets the random sequence. Calling it inside
+`generate()` makes every call within the same second return the same type.
+Seed once at the start of the program instead.
+
 ## References
 - [cppreference.com - `static_cast` conversion](https://en.cppreference.com/w/cpp/language/static_cast)
 - [cppreference.com - `reinterpret_cast` conversion](https://en.cppreference.com/w/cpp/language/reinterpret_cast)
@@ -267,6 +316,14 @@ pointer when finished.
 - [cppreference.com - `std::strtof`, `std::strtod`, `std::strtold`](https://en.cppreference.com/cpp/string/byte/strtof)
 - [cppreference.com - `HUGE_VALF`, `HUGE_VAL`, `HUGE_VALL`](https://en.cppreference.com/cpp/numeric/math/HUGE_VAL)
 - [cplusplus.com - `strtol`](https://cplusplus.com/reference/cstdlib/strtol/)
+- [cppreference.com - `std::numeric_limits`](https://cppreference.com/cpp/types/numeric_limits)
+- [cppreference.com - `std::floor`](https://cppreference.com/cpp/numeric/math/floor)
+- [cppreference.com - `std::setprecision`](https://en.cppreference.com/cpp/io/manip/setprecision)
+- [cppreference.com - `std::ios_base`](https://en.cppreference.com/cpp/io/ios_base)
+- [cppreference.com - `std::ios_base::setf`](https://en.cppreference.com/cpp/io/ios_base/setf)
+- [cppreference.com - `std::ios_base::fmtflags`](https://en.cppreference.com/cpp/io/ios_base/fmtflags)
+- [cppreference.com - `std::fixed`](https://en.cppreference.com/cpp/io/manip/fixed)
+- [Medium - Understanding Floating Point Errors in Computers](https://medium.com/@ajwardayyoob/how-computers-handle-floating-point-numbers-4aaabe4b959a)
 - [cplusplus.com - `srand`](https://cplusplus.com/reference/cstdlib/srand/)
 - [cplusplus.com - `rand`](https://cplusplus.com/reference/cstdlib/rand/)
 - [cplusplus.com - `ctime`](https://cplusplus.com/reference/ctime/ctime/)
@@ -280,4 +337,8 @@ AI was used to:
   `parsers.cpp` and `printers.cpp`, declaring them in `ScalarConverter.hpp`
   and adding the new files to the Makefile. This was a pure move with no logic
   changes, verified by comparing the program's output before and after on the
-  same set of literals.
+  same set of literals;
+- test the three exercises against the subject (edge-case literals for ex00,
+  repeated `generate()` calls and valgrind for ex02) and point out that
+  `std::srand()` was being reseeded on every `generate()` call. The fix was
+  written by the author.

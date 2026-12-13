@@ -15,6 +15,10 @@
 - [cppreference.com - std::floor](https://cppreference.com/cpp/numeric/math/floor)
 - [cppreference.com - std::setprecision](https://en.cppreference.com/cpp/io/manip/setprecision)
 - [Medium - Understanding Floating Point Errors in Computers](https://medium.com/@ajwardayyoob/how-computers-handle-floating-point-numbers-4aaabe4b959a)
+- https://en.cppreference.com/cpp/io/ios_base/setf
+- https://en.cppreference.com/cpp/io/ios_base
+- https://en.cppreference.com/cpp/io/manip/fixed
+- https://en.cppreference.com/cpp/io/ios_base/fmtflags
 
 ## ex01
 ### Learnings
