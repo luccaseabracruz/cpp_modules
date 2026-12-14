@@ -1,32 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Data.hpp                                           :+:      :+:    :+:   */
+/*   whatever.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucca <lucca@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lseabra- <lseabra-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/09 10:31:34 by lucca             #+#    #+#             */
-/*   Updated: 2026/10/16 11:10:23 by lucca            ###   ########.fr       */
+/*   Updated: 2026/12/14 16:51:40 by lseabra-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CLASSNAME_HPP
-# define CLASSNAME_HPP
+#ifndef WHATEVER_HPP
+# define WHATEVER_HPP
 
-# include <string>
+# define RESET "\033[0m"
+# define GREEN "\033[32m"
+# define RED "\033[31m"
+# define YELLOW "\033[33m"
 
-class ClassName
+template <typename T>
+void	swap(T& a, T& b)
 {
-	private:
-
-	public:
-		ClassName();
-		ClassName(const std::string& name);
-		ClassName(const ClassName& other);
-		ClassName&	operator=(const ClassName& other);
-		~ClassName();
-
-	const std::string&	getName() const;
+	T	tmp = a;
+	a = b;
+	b = tmp;
+	return ;
 };
+
+template <typename T>
+T	min(T a, T b)
+{ return (a < b ? a : b); }
+
+template <typename T>
+T	max(T a, T b)
+{ return (a > b ? a : b); }
 
 #endif
